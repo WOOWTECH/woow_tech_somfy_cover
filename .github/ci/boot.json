@@ -1,0 +1,19 @@
+{
+  "domain": "woow_tech_somfy_cover",
+  "mode": "add",
+  "entry": {
+    "title": "CI Somfy",
+    "unique_id": "A1B2C3",
+    "data": {
+      "name": "CI Somfy",
+      "host": "192.168.250.9",
+      "target_id": "A1B2C3",
+      "key": "00112233445566778899aabbccddeeff"
+    }
+  },
+  "accept_states": [
+    "loaded",
+    "setup_retry"
+  ],
+  "settle_seconds": 20
+}

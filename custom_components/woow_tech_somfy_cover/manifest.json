@@ -3,9 +3,10 @@
   "name": "WoowTech Somfy Cover",
   "codeowners": ["@alanlin"],
   "config_flow": true,
-  "documentation": "https://github.com/woowtech/somfy-cover",
+  "documentation": "https://github.com/WOOWTECH/woow_tech_somfy_cover",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "requirements": ["cryptography>=41.0.0"],
-  "version": "1.0.4"
+  "issue_tracker": "https://github.com/WOOWTECH/woow_tech_somfy_cover/issues",
+  "requirements": [],
+  "version": "1.0.5"
 }

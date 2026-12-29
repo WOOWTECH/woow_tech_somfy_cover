@@ -5,6 +5,26 @@ All notable changes to the WoowTech Somfy Cover integration will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5] - 2026-12-29
+
+### Fixed
+- **A motor that stops answering no longer floods the log.** While the motor
+  was off, every 30-second poll logged a `Request timed out, will retry`
+  WARNING from the transport and a `Failed to update position status` ERROR,
+  with a traceback, from the coordinator. Now an outage leaves at most one
+  WARNING (the first timeout after a healthy poll) and one ERROR (Home
+  Assistant's "Error fetching ... data", through `UpdateFailed`); the retries
+  after that are debug lines. The cover shows unavailable during the outage,
+  and Home Assistant logs the recovery when the motor answers again. A motor
+  that is off at startup leaves the entry "not ready" and retrying, with no
+  ERROR from the first refresh.
+
+### Changed
+- `manifest.json`: `documentation` now points at this repository (it named
+  `woowtech/somfy-cover`, which does not exist), `issue_tracker` is added, and
+  `cryptography` leaves `requirements` (Home Assistant ships it; hassfest
+  refuses a custom integration that lists it).
+
 ## [1.0.3] - 2025-11-22
 
 ### Added

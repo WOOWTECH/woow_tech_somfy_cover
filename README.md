@@ -389,7 +389,7 @@ Official references:
 
 ## License
 
-This project is provided as-is for personal use.
+MIT License. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 
@@ -410,6 +410,8 @@ For issues and questions:
 7. Check Home Assistant logs for detailed error messages
 
 ## Version History
+
+- **v1.0.5** (2026-12-29): An unreachable motor no longer logs a WARNING and an ERROR on every poll: an outage gives at most one WARNING and one ERROR, the cover shows unavailable, and the recovery is logged; manifest source links fixed
 
 - **v1.0.3** (2025-11-22): Documentation release
   - Comprehensive documentation suite (66,000+ words)

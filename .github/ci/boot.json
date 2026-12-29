@@ -15,11 +15,5 @@
     "loaded",
     "setup_retry"
   ],
-  "settle_seconds": 20,
-  "allow_log": [
-    "\\[custom_components\\.woow_tech_somfy_cover\\.coordinator\\] Failed to update position status: Request timed out"
-  ],
-  "allow_log_reasons": [
-    "CI has no motor at 192.168.250.9; the coordinator logs every failed poll at ERROR (see PR body)"
-  ]
+  "settle_seconds": 20
 }

@@ -85,11 +85,14 @@ class SomfyDataUpdateCoordinator(DataUpdateCoordinator[PositionStatus]):
             return status
 
         except SomfyError as err:
-            _LOGGER.error(
+            # Reported through UpdateFailed only. DataUpdateCoordinator logs the
+            # outage once, marks the covers unavailable, and logs the recovery;
+            # logging here as well would repeat an ERROR on every poll for as
+            # long as the motor is off.
+            _LOGGER.debug(
                 "Failed to update position status: %s (type: %s)",
                 err,
                 type(err).__name__,
-                exc_info=True
             )
             raise UpdateFailed(f"Error communicating with device: {err}") from err
 

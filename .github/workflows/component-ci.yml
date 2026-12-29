@@ -3,8 +3,9 @@
 # repository, a syntax/import check and an offline boot against the Home
 # Assistant version the boxes ship (2026.7.2), and the repo's own tests.
 #
-# The scripts in working_tests/ talk UDP to a real motor, so none of them runs
-# here and there is no test job.
+# The test job runs the hermetic tests in tests/ (pytest.ini,
+# requirements_test.txt). The scripts in working_tests/ talk UDP to a real
+# motor and are not collected.
 #
 # The boot (`.github/ci/ha_component_check.py boot`) runs Home Assistant's own
 # bootstrap twice in a network namespace with a LAN interface and no route
@@ -130,3 +131,24 @@ jobs:
           path: ${{ runner.temp }}/boot
           retention-days: 14
           if-no-files-found: ignore
+
+  tests:
+    name: tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --disable-pip-version-check "homeassistant==${HA_VERSION}"
+          constraints="$(python -c 'import homeassistant, os; print(os.path.join(os.path.dirname(homeassistant.__file__), "package_constraints.txt"))')"
+          python -m pip install --disable-pip-version-check -r requirements_test.txt -c "$constraints"
+
+      - name: pytest
+        run: python -m pytest -q -p no:cacheprovider

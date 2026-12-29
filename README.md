@@ -389,7 +389,7 @@ Official references:
 
 ## License
 
-This project is provided as-is for personal use.
+MIT License. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 

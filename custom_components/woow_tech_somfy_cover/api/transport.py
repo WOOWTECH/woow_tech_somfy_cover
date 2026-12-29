@@ -181,6 +181,11 @@ class SomfyTransport:
                 self._needs_wakeup = False  # Don't wake up again until needed
 
             last_error = None
+            # A request that times out while the previous one did too is part
+            # of an outage the coordinator already reports (once, through
+            # UpdateFailed); its retry is only worth a debug line. The first
+            # timeout after a healthy request still warns.
+            outage_known = self._last_timeout
 
             for attempt in range(2 if retry_on_timeout else 1):
                 try:
@@ -238,8 +243,9 @@ class SomfyTransport:
                             f"Request timed out after {timeout}s"
                         ) from err
                     # Will retry
-                    _LOGGER.warning(
-                        "Request timed out, will retry (motor may be busy)"
+                    _LOGGER.log(
+                        logging.DEBUG if outage_known else logging.WARNING,
+                        "Request timed out, will retry (motor may be busy)",
                     )
                     continue
 

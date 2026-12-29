@@ -411,7 +411,7 @@ For issues and questions:
 
 ## Version History
 
-- **v1.0.5** (2026-12-29): An unreachable motor is logged once (Home Assistant marks the cover unavailable and logs the recovery) instead of an ERROR on every poll; manifest source links fixed
+- **v1.0.5** (2026-12-29): An unreachable motor no longer logs a WARNING and an ERROR on every poll: an outage gives at most one WARNING and one ERROR, the cover shows unavailable, and the recovery is logged; manifest source links fixed
 
 - **v1.0.3** (2025-11-22): Documentation release
   - Comprehensive documentation suite (66,000+ words)

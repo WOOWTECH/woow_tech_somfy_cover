@@ -8,13 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.5] - 2026-12-29
 
 ### Fixed
-- **A motor that stops answering is logged once, not on every poll.** The
-  coordinator used to log `Failed to update position status` at ERROR, with a
-  traceback, every 30 seconds for as long as the motor was off. A failed poll
-  is now reported only through `UpdateFailed`: Home Assistant logs the outage
-  once, marks the cover unavailable, and logs the recovery when the motor
-  answers again. A motor that is off at startup leaves the entry "not ready"
-  and retrying, without an ERROR.
+- **A motor that stops answering no longer floods the log.** While the motor
+  was off, every 30-second poll logged a `Request timed out, will retry`
+  WARNING from the transport and a `Failed to update position status` ERROR,
+  with a traceback, from the coordinator. Now an outage leaves at most one
+  WARNING (the first timeout after a healthy poll) and one ERROR (Home
+  Assistant's "Error fetching ... data", through `UpdateFailed`); the retries
+  after that are debug lines. The cover shows unavailable during the outage,
+  and Home Assistant logs the recovery when the motor answers again. A motor
+  that is off at startup leaves the entry "not ready" and retrying, with no
+  ERROR from the first refresh.
 
 ### Changed
 - `manifest.json`: `documentation` now points at this repository (it named
